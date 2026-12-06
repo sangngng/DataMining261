@@ -1,0 +1,800 @@
+% FORMAT AND PACKAGES
+\documentclass[a4paper]{article}
+\usepackage{a4wide,amssymb,epsfig,latexsym,multicol,array,hhline,fancyhdr}
+\usepackage{vntex}
+\usepackage{amsmath}
+\usepackage{lastpage}
+\usepackage[lined,boxed,commentsnumbered]{algorithm2e}
+\usepackage{enumerate}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx, caption}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{rotating}
+\usepackage{graphics}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{epsfig}
+\usepackage{tikz}
+\usepackage{xfrac}
+\usepackage{bm}
+\usepackage{biblatex}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{pifont}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    showstringspaces=false,
+    frame=single,
+    breaklines=true,
+}
+
+\usepackage[colorlinks]{hyperref}
+\usepackage[
+ sort=none,
+ abbreviations,
+ symbols,
+ stylemods,style=list,
+ nogroupskip, nonumberlist, nomain
+]{glossaries-extra}
+
+\DeclareMathOperator{\arccot}{arccot}
+\captionsetup[table]{name=Table}
+\captionsetup[figure]{name=Figure}
+
+\addbibresource{citations.bib}
+
+\hypersetup{urlcolor=blue,linkcolor=black,citecolor=black,colorlinks=true}
+\usetikzlibrary{arrows,snakes,backgrounds}
+
+\newtheorem{theorem}{{\bf Theorem}}
+\newtheorem{property}{{\bf Property}}
+\newtheorem{proposition}{{\bf Proposition}}
+\newtheorem{corollary}[proposition]{{\bf Corollary}}
+\newtheorem{lemma}[proposition]{{\bf Lemma}}
+
+\AtBeginDocument{\renewcommand*\contentsname{Contents}}
+\AtBeginDocument{\renewcommand*\refname{References}}
+
+\setlength{\headheight}{40pt}
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[L]{
+ \begin{tabular}{rl}
+    \begin{picture}(25,15)(0,0)
+    \put(0,-8){\includegraphics[width=8mm, height=8mm]{hcmut.png}}
+   \end{picture}&
+	\begin{tabular}{l}
+		\textbf{\bf \ttfamily University of Technology, Ho Chi Minh City}\\
+		\textbf{\bf \ttfamily Faculty of Computer Science and Engineering}
+	\end{tabular}
+ \end{tabular}
+}
+\fancyhead[R]{
+	\begin{tabular}{l}
+		\tiny \bf \\
+		\tiny \bf
+	\end{tabular}  }
+\fancyfoot{}
+\fancyfoot[L]{\scriptsize \ttfamily Data Mining (CO3029) | The academic year 2025 -- 2026}
+\fancyfoot[R]{\scriptsize \ttfamily Page {\thepage}/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+\makeatletter
+\newcounter {subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection .\@alph\c@subsubsubsection}
+\newcommand\subsubsubsection{\@startsection{subsubsubsection}{4}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\newcommand*\l@subsubsubsection{\@dottedtocline{3}{10.0em}{4.1em}}
+\newcommand*{\subsubsubsectionmark}[1]{}
+\makeatother
+
+% DOCUMENT
+\begin{document}
+
+% TITLE PAGE
+\begin{titlepage}
+\begin{center}
+VIETNAM NATIONAL UNIVERSITY, HO CHI MINH CITY \\
+UNIVERSITY OF TECHNOLOGY \\
+FACULTY OF COMPUTER SCIENCE AND ENGINEERING
+\end{center}
+
+\vspace{1cm}
+
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=3cm]{hcmut.png}
+\end{center}
+\end{figure}
+
+\vspace{1cm}
+
+\begin{center}
+\begin{tabular}{c}
+\multicolumn{1}{l}{\textbf{{\Large Data Mining (CO3029)}}}\\
+~~\\
+\hline
+\\
+\multicolumn{1}{l}{\textbf{{\Large Assignment Report}}}\\
+\\
+\textbf{\textit{{\Huge Personalised Paper Recommendation}}}\\
+\\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{2cm}
+
+\begin{table}[h]
+\centering
+    \begin{tabular}{rl}
+    \hspace{3cm}\textbf{Instructor}: & Vũ Ngọc Tú \\
+    & \\[6pt]
+    \textbf{Team}: & \textit{hí ộ} \\
+    & \\[6pt]
+    \textbf{Students}: & Nguyễn Trần Vĩ \hspace{1.3cm} -- 2353338 \\
+                       & Nguyễn Ngọc Sáng \hspace{0.8cm} -- 2353046 \\
+                       & Trần Minh Duân \hspace{0.95cm} -- 2352166 \\
+    \end{tabular}
+\end{table}
+
+\vspace{1cm}
+\begin{center}
+{\footnotesize HO CHI MINH CITY, NOVEMBER 2026}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\pagebreak
+
+% =========================================================
+\section{Submissions and Repository}
+% =========================================================
+
+\textbf{GitHub repository:}
+\url{https://github.com/sangngng/DataMining261},
+branch \texttt{clean-final}, final commit \texttt{64cc98b}.
+
+\medskip
+\textbf{Kaggle team name:} \textit{hí ộ}.
+
+\medskip
+\textbf{Three selected submissions} (Kaggle Submissions tab):
+\begin{itemize}
+  \item \texttt{submission\_avg3\_keep65\_387.csv} \quad -- avg A+B+C, keep = 0.65 \quad Public score: 0.65964
+  \item \texttt{submission\_v2\_keep60\_358.csv} \quad\quad -- Pipeline B, keep = 0.60 \quad\;\; Public score: 0.66497
+  \item \texttt{submission\_blendft4\_23\_keep55\_328.csv} -- Pipeline A, keep = 0.55 \quad\; Public score: 0.66235
+\end{itemize}
+
+\medskip
+\noindent\textbf{Note on earlier submissions (V1--V47).}
+Before this repository the team made exploratory Kaggle submissions (V1--V47, branch \texttt{main}) that were manually tuned against the public leaderboard score and included hand-edited rankings.
+We recognised this violated the spirit of reproducible evaluation, discarded all that code and output, and rebuilt from scratch as documented in this report.
+No result from V1--V47 is used anywhere in the final pipelines.
+
+\medskip
+\noindent\textbf{AI tool disclosure.}
+We used AI assistants (Claude Code) to help draft code and this report.
+All modelling decisions, number checks, and final text were verified by team members.
+
+\medskip
+\noindent\textbf{Team contributions.}
+
+\begin{table}[H]
+\centering
+\caption{Team member contributions}
+\begin{tabular}{llp{8cm}}
+\toprule
+Name & Student ID & Contribution \\
+\midrule
+Nguyễn Trần Vĩ   & 2353338 & Code submission and model training \\
+Nguyễn Ngọc Sáng & 2353046 & Code submission and model training \\
+Trần Minh Duân   & 2352166 & Report editing, checking, and verification \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =========================================================
+\section{Problem and Domain}
+% =========================================================
+
+\subsection{Setting}
+
+A researcher attends five logic/verification venues
+(CAV, ICLP, KR, LICS, LPNMR) over roughly a decade.
+The dataset contains 2,494 labelled papers (train) and 596 unlabelled papers (test).
+Each train paper carries a label $y \in \{1,2,3,4,5\}$ where
+$y=1$ means ``not worth reading'' and $y=5$ means ``must read.''
+The task is to output a \textit{priority} $p_i \ge 0$ for every test paper, where
+$p_i = 0$ means ``not recommended'' and larger values mean ``read sooner.''
+
+\subsection{Metric}
+
+The official metric is a balanced F-score:
+\begin{equation}
+  \text{Score} = \frac{2QR}{Q + R}
+\end{equation}
+
+\textbf{Relevance Q} (precision-like) is a position-weighted gain:
+\begin{equation}
+  Q = \frac{\displaystyle\sum_{i:\,p_i>0} \frac{(y_i - 1)/4}{\log_2(\mathrm{rank}(i)+1)}}
+           {\displaystyle\sum_{i:\,p_i>0} \frac{1}{\log_2(\mathrm{rank}(i)+1)}}
+\end{equation}
+
+\textbf{Coverage R} (recall-like) is the fraction of ``worthwhile'' papers ($y>1$) that
+receive a non-zero priority:
+\begin{equation}
+  R = \frac{|\{i : y_i > 1,\; p_i > 0\}|}{|\{i : y_i > 1\}|}
+\end{equation}
+
+A paper with $p_i = 0$ is entirely excluded from the recommendation list.
+The metric rewards both placing highly relevant papers early (high Q) and not missing
+worthwhile papers entirely (high R).
+The metric is computed on a hidden random 298-paper subset of the 596 test papers.
+
+\subsection{Metric ambiguity}
+
+The Competition Overview page states that Coverage is measured by ``title similarity,''
+while the Evaluation page defines it as recall of papers with label $> 1$.
+The two definitions are contradictory.
+We follow the Evaluation page definition, which is consistent with the downloadable
+metric code.
+
+% =========================================================
+\section{Data Analysis}
+% =========================================================
+
+\subsection{Corpus statistics}
+
+\begin{table}[H]
+\centering
+\caption{Label distribution (train set, $n = 2{,}494$)}
+\begin{tabular}{lrrrrr}
+\toprule
+Label  & 1    & 2   & 3   & 4   & 5   \\
+\midrule
+Count  & 903  & 514 & 438 & 367 & 272 \\
+Share  & 36.2\% & 20.6\% & 17.6\% & 14.7\% & 10.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ``worthwhile'' share ($y > 1$) is 63.8\% and the mean gain $(y-1)/4$ is 0.359.
+Label-1 papers are the single largest class at 36.2\%, making naive recall 63.8\% if
+all papers are recommended.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{eda_labels.png}
+\caption{Label distribution overall, by venue, and by year (train set).}
+\end{figure}
+
+\subsection{Venue statistics}
+
+\begin{table}[H]
+\centering
+\caption{Per-venue statistics (train set)}
+\begin{tabular}{lrrr}
+\toprule
+Venue  & $n$  & Worthwhile & Mean label \\
+\midrule
+CAV    & 657  & 54.3\%     & 2.12 \\
+ICLP   & 456  & 74.3\%     & 2.94 \\
+KR     & 661  & 73.2\%     & 2.73 \\
+LICS   & 604  & 52.3\%     & 1.94 \\
+LPNMR  & 116  & 81.9\%     & 3.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Train--test distribution shift}
+
+ICLP accounts for 18.3\% of training papers but is completely absent from the test set (0\%).
+The test set over-represents CAV (37.1\% vs.\ 26.3\%) and LICS (31.4\% vs.\ 24.2\%).
+KR and LPNMR shares are similar between train and test (26.5\% vs.\ 25.3\% and 4.7\% vs.\ 6.2\%).
+Test papers skew towards 2016--2021 relative to the training distribution.
+Our cross-validation protocol simulates splits whose venue $\times$ year composition
+matches the test set to give unbiased score estimates.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{eda_train_vs_test.png}
+\caption{Venue and year distribution: training set vs.\ test set.}
+\end{figure}
+
+\subsection{Missing data and duplicates}
+
+192 of 2,494 training papers (7.7\%) and 41 of 596 test papers (6.9\%) have no
+author information.
+Papers with missing authors have a slightly lower mean label (2.28 vs.\ 2.45).
+All other fields (title, venue, year, DOI) are present in every row.
+Abstract coverage is 81.4\% for train and 71.1\% for test after fetching from
+OpenAlex, CrossRef and Semantic Scholar.
+
+49 rows share a DOI across 11 duplicate groups (38 excess duplicate rows); 5 groups have disagreeing labels.
+In addition, 9 exact title duplicates appear in train (0 train--test title overlap), and
+46 near-duplicate title groups (TF-IDF cosine $\ge 0.8$) cover 102 papers.
+These groups are used as keys for cross-validation to prevent leakage.
+
+\subsection{CSV parsing issue in Test.csv}
+
+\texttt{Test.csv} was not quoted with double quotation marks, so commas embedded
+in paper titles split fields incorrectly when read as plain CSV.
+Both pipelines reconstruct each row from fixed structural anchors: the integer paper
+\texttt{id} at the start, the \texttt{doi} at the end, and the unique (\texttt{venue},
+4-digit \texttt{year}) pair separating the comma-containing title from the
+comma-separated authors list.
+
+\subsection{Title-word signal}
+
+Words strongly associated with $y \ge 4$: \textit{answer set programming, neural, probabilistic, learning, networks}.
+Words strongly associated with $y = 1$: \textit{conference, proceedings, quantum, automata, verification, ltl}.
+This suggests the researcher's interest centres on answer-set programming, probabilistic reasoning, and machine learning, and that they label administrative/proceedings entries and verification-heavy papers low.
+
+% =========================================================
+\section{Insights}
+% =========================================================
+
+We distinguish confirmed observations from modelling assumptions.
+
+\medskip
+\noindent\textbf{Observed: strong word-level signal.}
+Bag-of-words and character n-gram features over titles are the most predictive single group (ablation: removing text features drops score from 0.6027 to 0.5657).
+\textit{Implication:} text features over titles should be the centrepiece of any model.
+
+\medskip
+\noindent\textbf{Observed: author repeat signal.}
+410 of 596 test papers share at least one author with the training set.
+Among training authors with $\ge 8$ papers, mean label ranges from 1.5 (Gilles Barthe) to 3.7 (Francesco Ricca).
+\textit{Implication:} smoothed author target encoding is a useful feature, though 7\% of rows have no author.
+
+\medskip
+\noindent\textbf{Observed: venue-year prior.}
+LPNMR and ICLP have higher mean labels; more recent papers (2020--2025) have slightly higher mean labels.
+\textit{Implication:} a smoothed venue $\times$ year prior is a valid feature but weak alone (ablation: 0.4924 vs.\ random 0.4292).
+
+\medskip
+\noindent\textbf{Observed: proceedings/invited papers.}
+74 papers matching ``Proceedings/Conference/Volume'' patterns have mean label 1.07; 106 invited or abstract papers have mean label 2.58.
+\textit{Implication:} a simple regex flag is a cheap predictive binary feature.
+
+\medskip
+\noindent\textbf{Assumed: semantic proximity implies relevance.}
+Embedding cosine similarity to known high-label papers is used as a kNN feature.
+This holds in aggregate but fails for topically similar but low-relevance papers.
+
+\medskip
+\noindent\textbf{Assumed: fine-tuned encoders generalise to test.}
+Sentence encoders fine-tuned on training labels may not fully generalise to unseen venues and years.
+In practice the gain is +0.005--0.009 on CV (AUC improvement 0.807 $\to$ 0.823--0.827).
+
+% =========================================================
+\section{Design and Implementation}
+% =========================================================
+
+\subsection{Overall architecture}
+
+We trained three independent pipelines (A, B, C) and averaged their rank-normalised
+priority scores.
+Every pipeline assigns a utility score $u_i$ to each paper, rank-normalises it to $[0,1]$, and sets:
+\[
+  p_i = 10 - 9.99 \cdot \frac{\mathrm{rank}(i)-1}{k-1}
+  \quad \text{for the top } k \text{ papers}
+  \qquad p_i = 0 \text{ otherwise}
+\]
+This corresponds to \texttt{np.linspace(10, 0.01, k)}, giving priorities strictly decreasing
+from 10 down to 0.01.
+The keep fraction $k/596 = 0.65$ was chosen by cross-validation
+(scores are flat between 0.60 and 0.65 and decline from 0.70 onward; see Table~\ref{tab:keep}).
+
+\subsection{How the four taught approaches enter the final priority}
+
+\textbf{Classification.}
+Logistic regression $P(y > 1)$ and ordinal logistic regression
+$\bar{P} = \frac{1}{4}\sum_{k=2}^{5} P(y \ge k)$ on bag-of-words, character n-gram, and embedding features are base learners of the stacker in Pipeline A and direct learners in Pipelines B/C.
+
+\textbf{Regression.}
+Ridge regression and LightGBM regression of the gain $(y-1)/4$ on the same feature sets provide continuous utility estimates.
+The gain formulation directly matches the Q component of the metric.
+
+\textbf{Clustering.}
+KMeans on sentence embedding vectors (Pipeline A: $k=12,40$ on sentence-transformer embeddings; Pipelines B/C: $k=20$ on MiniLM and BGE title embeddings) produces cluster assignments.
+Smoothed cluster target encoding (mean gain per cluster, fitted inside training folds) converts cluster membership to a utility signal without label leakage.
+TruncatedSVD (48 dimensions in Pipeline A; 32 dimensions in Pipelines B/C) is applied to the TF-IDF word matrix and to title embeddings to reduce dimensionality.
+TF-IDF vocabulary, SVD, and KMeans are all fit on the full train+test feature matrix (labels are not used).
+
+\textbf{Association rules (itemset-based recommendation).}
+Frequent 1- and 2-itemsets are mined from training data.
+Pipeline A uses itemsets over $\{$title/abstract words (df $\ge 12$), venue, year bin$\}$ (authors excluded); the smoothed log-lift of matching itemsets with consequent $y \ge 3$ produces three base learners (\texttt{assoc\_max}, \texttt{assoc\_min}, \texttt{assoc\_mean}) in the 23-learner stack.
+Pipelines B/C use itemsets over $\{$title words, authors, venue, year bin$\}$ (min\_sup = 8) with consequent $y > 1$ to produce \texttt{rule\_pos} and \texttt{rule\_gain} features.
+
+\subsection{Pipeline A (\texttt{source-code/})}
+
+Pipeline A is a 23-learner stack with the following base learners:
+logistic regression on word TF-IDF, Ridge regression on word/character/embedding features, kNN on sentence embeddings (cosine, $k=20$), author target encoding (mean, max, count), venue$\times$year prior, character n-gram logistic regression, ordinal logistic regression, MLP on embeddings, association rule confidences, and LightGBM on SVD-reduced embeddings.
+The level-2 ensemble combines four meta-learners --- ridge regression and LightGBM regression (weight 1.0) plus ridge classification and LightGBM classification (weight 0.5) --- by average rank.
+Pipeline A also uses abstracts fetched from OpenAlex, CrossRef, and Semantic Scholar (81.4\% coverage) as an additional learner (\texttt{lr\_abs\_char}).
+
+Four pretrained encoders (BGE, E5, SciBERT, MPNet) are fine-tuned on training labels with four ordinal sigmoid heads for $P(y \ge k)$, $k=2..5$, using five CV repetitions.
+The final utility is:
+\[
+  \texttt{blend\_ft4} = 0.5 \times \overline{(\texttt{stack},\,\texttt{MiniLM-title},\,\texttt{BGE-title})}
+  \;+\; 0.5 \times \overline{(\text{four fine-tuned encoders})}
+\]
+where all components are rank-normalised before averaging.
+
+\subsection{Pipelines B and C (\texttt{pipeline-b/})}
+
+Pipelines B and C are independent re-implementations with their own data reader, fold generation, and learners.
+Each pipeline runs classification (logistic $P(y>1)$, ordinal), ridge regression, and association rules locally, then blends with KMeans embedding features and fine-tuned encoders.
+The final utility combines these components as:
+\[
+  0.4 \times \overline{(\text{lr, ridge, ord, MiniLM-emb reg/clf, BGE-emb reg/clf})}
+  \;+\; 0.6 \times \overline{(\text{four fine-tuned encoders})}
+\]
+all rank-normalised.
+Pipeline C uses the same code as B but different CV folds and random seeds (B: 2026--2028; C: 3031--3033).
+
+\subsection{Keep-fraction selection}
+
+\begin{table}[H]
+\centering
+\caption{Keep-fraction curve (23-learner stack, Pipeline A, 500 venue-matched splits)}
+\label{tab:keep}
+\begin{tabular}{ccccc}
+\toprule
+Keep & Q & R & Score & SD \\
+\midrule
+0.50 & 0.5384 & 0.6542 & 0.5902 & 0.0216 \\
+0.55 & 0.5205 & 0.7052 & 0.5985 & 0.0220 \\
+0.60 & 0.5024 & 0.7520 & 0.6019 & 0.0220 \\
+\textbf{0.65} & \textbf{0.4848} & \textbf{0.7940} & \textbf{0.6016} & \textbf{0.0217} \\
+0.70 & 0.4693 & 0.8346 & 0.6004 & 0.0214 \\
+0.75 & 0.4542 & 0.8730 & 0.5972 & 0.0211 \\
+0.80 & 0.4409 & 0.9058 & 0.5927 & 0.0212 \\
+0.90 & 0.4141 & 0.9645 & 0.5791 & 0.0204 \\
+1.00 & 0.3876 & 1.0000 & 0.5584 & 0.0200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the final ensemble (avg A+B+C, 2,500 venue$\times$year matched splits from \texttt{cv\_compare.txt}):
+keep 0.65 scores 0.6358, keep 0.60 scores 0.6352, and keep 0.70 scores 0.6308, confirming the same optimal region.
+
+\subsection{Use of unlabelled test metadata}
+
+TF-IDF vocabulary, SVD, and KMeans in Pipelines A and B/C are fit on the combined
+train+test feature matrix (titles only; no labels).
+This is disclosed as a form of transductive feature learning; the CV protocol follows
+the same procedure to avoid overestimating generalisation.
+
+% =========================================================
+\section{Evaluation and Error Analysis}
+% =========================================================
+
+\subsection{Cross-validation protocol}
+
+We use repeated 5-fold StratifiedGroupKFold.
+Pipeline A uses 5 repetitions (reps 0--4) and evaluates on 500 simulated 298-paper
+splits matched by venue share.
+Pipelines B and C use 3 repetitions each and evaluate on 2,500 simulated 298-paper
+splits matched by venue $\times$ year composition (ICLP share = 0, more 2016--2021 papers).
+Fold groups join papers sharing an exact DOI or near-duplicate title (TF-IDF cosine $\ge 0.8$),
+preventing any train--val leakage through duplicates.
+Every label-dependent step (target encodings, stacking, association rules, fine-tuning) is fitted exclusively on the training portion of each fold.
+The split-to-split standard deviation is approximately 0.018, so differences smaller than roughly 0.01 are within noise.
+
+\subsection{Leakage prevention}
+
+Four layers of leakage control are applied:
+
+\begin{enumerate}
+  \item \textbf{Duplicate grouping.} StratifiedGroupKFold assigns fold groups by exact DOI
+        and near-duplicate title (cosine $\ge 0.8$), so the 5 DOI groups with disagreeing
+        labels are always kept together and never split across train and validation.
+  \item \textbf{Label-dependent steps inside folds.} All steps that use training labels ---
+        cluster target encoding, itemset rule mining, stacking, and encoder fine-tuning ---
+        are fitted exclusively within the training portion of each fold.
+  \item \textbf{\texttt{id} column not used as a feature.} Paper ids follow venue/proceedings
+        order and have a lag-1 autocorrelation of 0.231 with labels; using them would leak
+        positional information not available at test time.
+  \item \textbf{Transductive metadata mirrored in CV.} TF-IDF, SVD, and KMeans are fit on
+        the combined train+test pool (no labels from test), and the CV protocol mirrors this
+        exactly to avoid inflating generalisation estimates.
+\end{enumerate}
+
+\subsection{Ablation study}
+
+\begin{table}[H]
+\centering
+\caption{Ablation on Pipeline A stack (keep = 0.65, 500 venue-matched splits)}
+\begin{tabular}{lc}
+\toprule
+Configuration & Score \\
+\midrule
+Full stack (23 learners) & 0.6027 \\
+Without text features (TF-IDF, char, emb, kNN, GBDT) & 0.5657 \\
+Without author features & 0.6026 \\
+Without venue-year prior & 0.6013 \\
+Without clustering target encoding & 0.6018 \\
+Without itemset/association rules & 0.6016 \\
+\midrule
+Best single learner (char TF-IDF + LogReg) & 0.5828 \\
+Stack improvement over best single (95\% CI) & +0.0211 $[\!+0.0029,\, +0.0406\!]$, $P(>0)=0.99$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model comparison}
+
+Table~\ref{tab:cva} shows the incremental progression of Pipeline A under its own
+protocol (500 venue-matched splits, \texttt{reports/cv\_summary.txt}).
+Table~\ref{tab:cvb} compares all pipelines under the stricter venue$\times$year-matched
+protocol (2,500 splits, \texttt{pipeline-b/reports/cv\_compare.txt}); differences are
+relative to the avg A+B reference.
+
+\begin{table}[H]
+\centering
+\caption{Pipeline A progression (keep = 0.65, 500 venue-matched splits)}
+\label{tab:cva}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Score & Q & R & SD \\
+\midrule
+Random order                    & 0.4292 & 0.3196 & 0.6550 & 0.0245 \\
+Venue-year prior                & 0.4924 & 0.3864 & 0.6800 & 0.0220 \\
+Author target-encoding          & 0.4963 & 0.3889 & 0.6874 & 0.0229 \\
+Clustering TE ($k=40$)          & 0.5403 & 0.4288 & 0.7319 & 0.0241 \\
+Itemset rules (mean lift)       & 0.5405 & 0.4294 & 0.7307 & 0.0226 \\
+TF-IDF word + LogReg            & 0.5548 & 0.4410 & 0.7493 & 0.0220 \\
+MiniLM embedding + Ridge        & 0.5696 & 0.4587 & 0.7524 & 0.0221 \\
+MiniLM kNN                      & 0.5658 & 0.4557 & 0.7473 & 0.0217 \\
+Char TF-IDF + LogReg (best single) & 0.5828 & 0.4644 & 0.7837 & 0.0200 \\
+Ordinal LogReg $P(y\ge k)$      & 0.5917 & 0.4766 & 0.7814 & 0.0204 \\
+Stack (23 learners)             & 0.6027 & 0.4860 & 0.7945 & 0.0208 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Pipeline comparison (keep = 0.65, 2,500 venue$\times$year-matched splits; diff relative to avg A+B)}
+\label{tab:cvb}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & AUC & Q & R & Score & SD & diff & $P(>0)$ \\
+\midrule
+A: blend\_ft4            & 0.8277 & 0.5119 & 0.8327 & 0.6337 & 0.0184 & $-$0.0012 & 0.4164 \\
+B                        & 0.8295 & 0.5088 & 0.8313 & 0.6309 & 0.0184 & $-$0.0040 & 0.2328 \\
+C (B, diff.\ folds/seeds)& 0.8245 & 0.5086 & 0.8288 & 0.6300 & 0.0182 & $-$0.0048 & 0.2452 \\
+D (C + ranking-loss enc.)& 0.8235 & 0.5089 & 0.8287 & 0.6302 & 0.0184 & $-$0.0046 & 0.2532 \\
+avg A+B (reference)      & 0.8317 & 0.5123 & 0.8357 & 0.6348 & 0.0183 & 0.0000 & -- \\
+\textbf{avg A+B+C (final)}& \textbf{0.8314} & \textbf{0.5129} & \textbf{0.8374} & \textbf{0.6358} & \textbf{0.0182} & $+$0.0010 & 0.6052 \\
+avg A+B+D                & 0.8309 & 0.5120 & 0.8343 & 0.6342 & 0.0183 & $-$0.0006 & 0.4300 \\
+avg A+B+C+D              & 0.8303 & 0.5122 & 0.8347 & 0.6344 & 0.0182 & $-$0.0004 & 0.4672 \\
+avg B+C                  & 0.8301 & 0.5117 & 0.8359 & 0.6345 & 0.0183 & $-$0.0004 & 0.4948 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent SD denotes the split-to-split standard deviation of Score.
+
+\subsection{Error analysis}
+
+Of the 172 label-5 training papers outside ICLP (excluding iclp to match test venues),
+12 ($\approx$7.0\%) fall below the 65\% cut on CV.
+The label-1 share among the top 10\% of ranked papers is 4.4\%, versus a base rate of
+38.6\%, confirming that the model substantially filters low-relevance papers.
+
+Per-venue recall and label composition at keep = 0.65:
+\begin{itemize}
+  \item CAV ($n=657$): $R=0.807$, label-1 kept 0.463, mean label kept/dropped = 2.49/1.43
+  \item KR ($n=661$): $R=0.756$, label-1 kept 0.356, mean label kept/dropped = 3.15/1.95
+  \item LICS ($n=604$): $R=0.756$, label-1 kept 0.531, mean label kept/dropped = 2.16/1.53
+  \item LPNMR ($n=116$): $R=0.747$, label-1 kept 0.190, mean label kept/dropped = 3.80/1.93
+\end{itemize}
+
+Representative \textbf{false positives} (label~1, ranked in top tier):
+\begin{itemize}
+  \item {[CAV, 2022]} ``Trainify: A CEGAR-Driven Training and Verification Framework for Safe Deep Reinforcement Learning''
+  \item {[KR, 2024]} ``Lost in the Crowd: $k$-unmatchability in Anonymized Knowledge Graphs''
+\end{itemize}
+
+Representative \textbf{false negatives} (label~$\ge$4, ranked lowest):
+\begin{itemize}
+  \item {[KR, 2023, $y=5$]} ``On the Suitability of Inconsistency Measures''
+  \item {[LICS, 2025, $y=4$]} ``Reachability Types, Traces and Full Abstraction''
+\end{itemize}
+
+These errors reflect a fundamental limit: the remaining signal is the researcher's personal taste, which title, venue, and year capture only partially.
+
+\subsection{Performance ceiling}
+
+\begin{table}[H]
+\centering
+\caption{Score ceiling analysis (avg A+B+C, keep = 0.65)}
+\begin{tabular}{ccc}
+\toprule
+True-rank mix & AUC & Score \\
+\midrule
+0.0 (current model)      & 0.831 & 0.6357 \\
+0.5                      & 0.926 & 0.6864 \\
+1.0                      & 0.965 & 0.7113 \\
+1.5                      & 0.982 & 0.7204 \\
+2.0                      & 0.989 & 0.7257 \\
+3.0                      & 0.995 & 0.7297 \\
+Oracle (keep only $y>1$) & 1.000 & 0.7379 (SD 0.0173) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Improving AUC by 0.1 (from 0.831 to 0.926) would yield roughly +0.05 on Score.
+The oracle ceiling of 0.7379 represents the best achievable with perfect ranking and
+optimal keep fraction; most of the remaining gap requires modelling individual taste.
+
+\subsection{Failed experiments}
+
+The following directions were tried and did not improve CV score:
+\begin{itemize}
+  \item Additional encoders: SPECTER, GTE, BGE-large, E5-large, MiniLM-L12.
+  \item Title + abstract encoders (despite higher coverage, no CV gain).
+  \item LambdaRank and ranking-loss fine-tuning (Pipeline D: 0.630 vs.\ C's 0.630).
+  \item Learned stacking of the three pipelines: no gain over equal-weight average.
+  \item Venue-specific keep fractions and year re-weighting.
+  \item Pseudo-labels on test data.
+  \item Decoupling selection and ranking: at keep = 0.65, the best decoupled variant
+        (sel ABC, order FT+ABC or FT) scores 0.6364 vs.\ 0.6357 for unified ABC
+        (+0.0007, within noise); choosing by CLF+ABC drops to 0.6280.
+\end{itemize}
+
+\subsection{Submission selection}
+\label{sec:selection}
+
+Kaggle ranks a team by the best private score among its three selected submissions.
+Instead of picking three copies of the single best model, we maximise the
+\emph{expected maximum} over 3,000 simulated 298-paper private splits.
+
+\begin{table}[H]
+\centering
+\caption{Top triples by expected maximum score (CV only, no public scores used)}
+\begin{tabular}{lc}
+\toprule
+Triple & E[max Score] \\
+\midrule
+A@0.55 + B@0.55 + ABC@0.65 & 0.6396 \\
+A@0.55 + B@0.60 + ABC@0.65 & 0.6396 \\
+Reference: ABC@0.65 + AB@0.65 + A@0.65 & 0.6384 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Selected triple:}
+\begin{itemize}
+  \item \texttt{submission\_avg3\_keep65\_387.csv} (A+B+C, keep = 0.65)
+  \item \texttt{submission\_v2\_keep60\_358.csv} (B, keep = 0.60)
+  \item \texttt{submission\_blendft4\_23\_keep55\_328.csv} (A, keep = 0.55)
+\end{itemize}
+
+Different models and keep fractions hedge against uncertainty about the share of
+worthwhile papers in the private split.
+Table~\ref{tab:scenarios} shows how each submission performs across different private
+split compositions (simulated from \texttt{pipeline-b/src/analysis\_scenarios.py}).
+
+\begin{table}[H]
+\centering
+\caption{Submission performance by worthwhile share in the simulated private split}
+\label{tab:scenarios}
+\small
+\begin{tabular}{lrrrrrl}
+\toprule
+Worthwhile share & $n$ & ABC@0.65 & B@0.60 & A@0.55 & Best of 3 & Win rate (A / ABC / B) \\
+\midrule
+$<55\%$    & 2,836 & 0.6032 & 0.6054 & 0.6112 & 0.6133 & 66\% / 10\% / 24\% \\
+55--60\%   & 2,133 & 0.6299 & 0.6285 & 0.6294 & 0.6345 & 41\% / 31\% / 29\% \\
+60--65\%   & 2,236 & 0.6416 & 0.6382 & 0.6351 & 0.6439 & 21\% / 55\% / 24\% \\
+65--70\%   & 2,020 & 0.6515 & 0.6462 & 0.6399 & 0.6525 & 6\% / 74\% / 20\% \\
+$>70\%$    & 775   & 0.6569 & 0.6504 & 0.6408 & 0.6574 & 1\% / 84\% / 15\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The train worthwhile share is 0.638, so the 60--65\% and 65--70\% rows are the most
+likely private scenarios.
+A wider robustness check (\texttt{select\_final\_wide.py}: 7 utilities $\times$ 8 keep
+fractions $\times$ 3 independent simulation seeds) found no triple better by more than
+0.0005, confirming the selection is robust to simulation noise.
+
+\subsection{Why not select by Public score}
+
+The public score is computed on only 298 papers (standard deviation $\approx 0.018$).
+Using public scores to rank candidates would over-fit their random noise.
+Our CV simulations cover the same 298-paper split size with 3,000 repetitions and
+are therefore a substantially more reliable signal.
+
+\begin{table}[H]
+\centering
+\caption{All Kaggle submissions (chronological)}
+\begin{tabular}{clrc}
+\toprule
+\# & Method & Keep & Public score \\
+\midrule
+1  & 18-learner stack & 0.65 & 0.63920 \\
+2  & 23-learner stack & 0.75 & 0.62747 \\
+3  & 23-learner stack & 0.65 & 0.63972 \\
+4  & Stack + title embedding & 0.65 & 0.64912 \\
+5  & Pipeline A (blend\_ft4) & 0.65 & 0.66357 \\
+6  & \textbf{Pipeline B} & \textbf{0.60} & \textbf{0.66497} \\
+7  & Average A+B & 0.65 & 0.66240 \\
+8  & \textbf{Average A+B+C} & \textbf{0.65} & \textbf{0.65964} \\
+9  & \textbf{Pipeline A} & \textbf{0.55} & \textbf{0.66235} \\
+\midrule
+\multicolumn{3}{l}{Instructor public benchmark} & 0.60953 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Submissions 8, 6, and 9 (bold) are the three selected for final scoring.
+
+% =========================================================
+\section{External Resources}
+% =========================================================
+
+\textbf{Pretrained models} (run on Google Colab T4; embedding arrays stored as \texttt{.npy} in repo):
+\begin{itemize}
+  \item \texttt{sentence-transformers/all-MiniLM-L6-v2} \cite{reimers2019sbert} (Apache-2.0)
+  \item \texttt{BAAI/bge-base-en-v1.5} \cite{xiao2023cpack} (MIT)
+  \item \texttt{intfloat/e5-base-v2} \cite{wang2022e5} (MIT)
+  \item \texttt{allenai/scibert\_scivocab\_uncased} \cite{beltagy2019scibert} (Apache-2.0)
+  \item \texttt{sentence-transformers/all-mpnet-base-v2} \cite{song2020mpnet} (Apache-2.0)
+\end{itemize}
+Fine-tuning uses training labels only; no test labels are used anywhere.
+
+\medskip
+\noindent\textbf{Abstract data:}
+Fetched from OpenAlex, CrossRef, and Semantic Scholar via their public APIs
+(Pipeline A only; 81.4\% coverage on train, 71.1\% on test).
+
+\medskip
+\noindent\textbf{Unlabelled test metadata:}
+TF-IDF vocabulary, SVD, and KMeans are fit on train+test combined (no labels from test).
+The CV protocol mirrors this to avoid overestimating performance.
+
+% =========================================================
+\section{Conclusion}
+% =========================================================
+
+We presented a personalised paper recommendation system that averages three independent
+pipelines, each combining classification, regression, clustering, and association-rule
+components with fine-tuned sentence encoders.
+The final ensemble (A+B+C, keep = 0.65) achieves a CV score of 0.6358 and a public
+Kaggle score of 0.65964, well above the instructor benchmark of 0.60953.
+
+Analysis shows the remaining error is dominated by the researcher's personal taste,
+which title, venue, and year features capture only partially; the oracle ceiling is 0.7379.
+Submission selection based on expected maximum over simulated private splits
+yielded a triple spanning different models and keep fractions, hedging against
+uncertainty in the private split's label distribution.
+
+\pagebreak
+\nocite{*}
+\printbibliography[
+  heading=bibintoc,
+  title={References}
+]
+
+\end{document}
