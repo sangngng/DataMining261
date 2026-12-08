@@ -12,7 +12,8 @@ label > 1), computed separately on two hidden 298-paper splits (Public / Private
 | `pipeline-b/` | **Pipeline B / C**: an independent second implementation (own data reader, folds, learners, fine-tuned encoders). C = the same code re-run with other folds and seeds. |
 | `pipeline-b/src/make_submission.py abc` | **Final submission**: equal rank average of A, B and C. |
 | `reports/`, `pipeline-b/reports/` | EDA numbers and figures, CV tables. |
-| `source-code/submissions/`, `pipeline-b/submissions/` | Every CSV submitted to Kaggle, byte-identical to what the code regenerates. |
+| `source-code/submissions/`, `pipeline-b/submissions/` | Every CSV submitted to Kaggle, exactly as uploaded (same MD5). |
+| `reports/final_report.pdf` (+ `.tex`, `report_assets/`) | The assignment report. |
 
 ## Method in one paragraph
 Every pipeline turns the title / venue / year / authors of a paper into a utility score with models trained
@@ -39,13 +40,16 @@ Taught approaches and where they enter the final priority:
   (`source-code/src/data_prep/fetch_*.py`, cached in `source-code/data/abstracts_cache.json`).
 - **Unlabelled test metadata is used without labels**: A fits TF-IDF vocabulary, SVD and KMeans on train+test;
   B/C fit SVD and KMeans on train+test title embeddings. The CV follows the same protocol.
-- No manual labels, no hand edits of predictions, no information derived from leaderboard feedback.
+- The pipelines in this repository use no manual labels, no hand edits of predictions and no information derived
+  from leaderboard feedback.
 
 ## Reproduce
-Python 3.10, `pip install -r requirements.txt`. CPU only (2 cores, ~3 GB RAM) except the Colab steps, whose
-outputs are already in the repo. Seeds are fixed in the code (A: 42 + repeat; B: 2026–2028; C: 3031–3033).
+Python 3.10.12, `pip install -r requirements.txt` (pinned versions). CPU only, about 3 GB RAM, except the Colab
+steps, whose outputs are already in the repo. Seeds are fixed in the code (A: 42 + repeat; B: 2026–2028;
+C: 3031–3033). Measured run time of the whole block below: about 20–25 min on a 2-vCPU cloud VM (Intel Xeon
+2.1 GHz); pipeline A alone takes about 5 min on a 4-core desktop (Intel i7-13700F).
 ```bash
-# Pipeline A (about 10 min)
+# Pipeline A
 cd source-code
 python -m pytest tests                                    # metric unit tests
 python -m src.eda                                         # reports/eda_summary.txt + figures
@@ -53,15 +57,35 @@ for r in 0 1 2 3 4; do python -m src.validate cache --rep $r; done
 python -m src.validate report --reps 0 1 2                # reports/cv_results.csv, cv_summary.txt
 python -m src.export_oof                                  # data/oof_blend_a.csv (OOF utilities for the comparison)
 python -m src.make_submission --model blend_ft4 --keep 0.65 --dump-utility ../pipeline-b/work/utility_a_test.csv
-# Pipeline B / C and the final average (about 5 min)
+python -m src.make_submission --model blend_ft4 --keep 0.55   # selected submission #9
+# Pipeline B / C and the final average
 cd ../pipeline-b
 python src/prep.py                                        # clean data + folds_b.csv, folds_c.csv
 (cd src && python test_metric.py)
 for r in b c; do python src/models_local.py $r; python src/models_emb.py $r; done
 python src/compare.py                                     # reports/cv_compare.txt
-python src/make_submission.py b; python src/make_submission.py ab; python src/make_submission.py abc
+python src/make_submission.py b      # selected submission #6 (B, keep 0.60)
+python src/make_submission.py ab
+python src/make_submission.py abc    # selected submission #8 (A+B+C, keep 0.65)
 # Optional, GPU: colab/embed.py and colab/finetune.py RUN TAG regenerate work/emb_*.npy and work/ft_*.npy
 ```
+The commands overwrite the CSVs in the submission folders; `git diff --stat` then shows whether anything changed.
+
+### Reproduction limits (checked on 2026-12-09)
+We re-ran the block above from a fresh clone on two machines (the cloud VM and the desktop listed above). The
+regenerated files are **not byte-identical** to the submitted ones: two sparse ridge learners in pipeline A
+(`ridge_word_emb`, `ridge_char`) use an iterative solver whose last digits (about 1e-4) depend on the CPU and the
+BLAS build, and pipeline B/C shows the same kind of last-digit differences. The rank average then moves papers that are almost tied.
+Measured effect against the submitted CSVs:
+
+| Selected file | Spearman with submitted | Papers that switch kept / dropped | Same papers in top 100 |
+|---|---|---|---|
+| #8 A+B+C keep 0.65 | 0.99996 | 0 of 596 | 99 |
+| #6 B keep 0.60 | 0.997 | 6 of 596 | 99 |
+| #9 A keep 0.55 | 0.999 | 2 of 596 | 99 |
+
+CV scores change by at most 0.0003 (split-to-split sd is 0.018). The exact CSVs that were uploaded are kept
+unchanged in the submission folders, so the scored files themselves are always available.
 
 ## Validation protocol
 Repeated 5-fold StratifiedGroupKFold; groups join exact-DOI duplicates and near-duplicate titles (TF-IDF cosine
@@ -97,6 +121,9 @@ Earlier stages of pipeline A (its own protocol, `reports/cv_summary.txt` and `so
 | 8 | `pipeline-b/submissions/submission_avg_abc_keep65_387.csv` | `submission_avg3_keep65_387.csv` | average A+B+C (final) | 0.65964 |
 | 9 | `source-code/submissions/submission_blendft4_23_keep55_328.csv` | same | pipeline A, keep 0.55 | 0.66235 |
 
+**Selected for final scoring** (Kaggle Submissions tab): #8 = submission ID **58316413**, #6 = **58306161**,
+#9 = **58615881**.
+
 Kaggle file names differ for #1, #2 and #6–#8 because they were uploaded before the files were renamed here; the
 contents are identical (same MD5). Other CSVs in the submission folders are keep-fraction candidates that were not
 uploaded.
@@ -113,10 +140,12 @@ three independent simulation seeds) found no triple better by more than 0.0005, 
 
 ## Notes and limitations
 - The instructor's Public benchmark is 0.60953; all submissions above are higher.
-- Before this repository the team made exploratory Kaggle submissions (V1–V47, branch `main`) that were tuned
-  on the Public leaderboard; none of that code or output is used here.
-- The Overview mentions coverage "through title similarity"; the Evaluation and Data pages define Coverage as
-  recall of label > 1. We follow the Evaluation page.
+- Before this repository the team made exploratory Kaggle submissions (V1–V47, kept on branch `main`) that were
+  tuned on the Public leaderboard and, in some versions, re-ordered a few test papers by hand. We stopped that
+  work, and none of its code or output is used here. Branch `clean-final` starts from scratch.
+- The Overview mentions coverage "through title similarity"; the Evaluation page defines Coverage as recall of
+  label > 1 and states that title similarity is not part of the metric. We follow the Evaluation page.
+- Code and submissions are final as of commit `64cc98b`; later commits only change the README and the report.
 - Tried without CV gain: more title encoders (SPECTER, GTE, BGE-large, E5-large, MiniLM-L12), title + abstract
   encoders, LambdaRank, learned stacking of the pipelines, venue-specific keep fractions, year re-weighting,
   pseudo-labels, ranking-loss fine-tuning (D). The remaining error is mostly the researcher's personal taste,
