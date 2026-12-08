@@ -30,7 +30,8 @@ Taught approaches and where they enter the final priority:
 ## Data and external resources (declared)
 - Competition files: `pipeline-b/data/` holds the raw downloads (`train.csv`, `Test.csv`, `Submission.csv`);
   `source-code/data/` holds cleaned copies. `Test.csv` is not quoted, so commas inside titles split fields;
-  both pipelines rebuild each row from fixed anchors (id, venue + year, DOI).
+  both pipelines rebuild each row from fixed anchors (id, venue + year, DOI). On 4 Dec 2026 the instructor replaced it
+  on Kaggle with a quoted `Test_fixed.csv` holding the same 596 papers; the code reads the original file kept here.
 - Pretrained models (all run on Google Colab T4, outputs stored as `.npy` in the repo because they need a GPU):
   `sentence-transformers/all-MiniLM-L6-v2` (Reimers & Gurevych, 2019, Apache-2.0), `BAAI/bge-base-en-v1.5`
   (Xiao et al., 2023, MIT), `intfloat/e5-base-v2` (Wang et al., 2022, MIT), `allenai/scibert_scivocab_uncased`

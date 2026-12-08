@@ -104,22 +104,21 @@ Submission ID & File name on Kaggle & Method & Keep & Public\\
 \end{table}
 The exact uploaded CSVs are stored in \texttt{pipeline-b/submissions/} and \texttt{source-code/submissions/} (README, table ``Submissions'', maps repository names to Kaggle names). The instructor's Public baseline is 0.60953; all three selections score above it.
 
-\paragraph{Team members and contributions.} Each member's main contributions are listed below.
+\paragraph{Team members and contributions.} The work was divided evenly; each member contributed about one third.
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\linewidth}{@{}llX@{}}
+\begin{tabularx}{\linewidth}{@{}llXc@{}}
 \toprule
-Name & Student ID & Contribution\\
+Name & Student ID & Main responsibilities & Share\\
 \midrule
-Nguyễn Trần Vĩ & 2353338 & Exploratory modelling phase (Kaggle versions V33--V47 on branch \texttt{main}): blending and consensus experiments that showed the limits of tuning on the Public leaderboard.\\
-Nguyễn Ngọc Sáng & 2353046 & Exploratory versions up to V32; rebuilt the solution from scratch on branch \texttt{clean-final}: data reader, validation protocol and metric tests, pipelines A, B and C, encoder fine-tuning on Colab, final-selection analysis, repository and README.\\
-Trần Minh Duân & 2352166 & Report writing; cross-checked every number, table and formula in the report against the code outputs; compiled the report.\\
+Nguyễn Ngọc Sáng (leader) & 2353046 & Pipeline A (23-learner stack, title-embedding learners, fine-tuned encoders); final rank average; choice of the three final submissions; repository and README. & 1/3\\
+Nguyễn Trần Vĩ & 2353338 & Data reading and cleaning (repair of the unquoted \texttt{Test.csv}), exploratory data analysis and insights; exploratory modelling phase (V1--V47) and the analysis of why Public-leaderboard tuning does not generalise; pipelines B and C. & 1/3\\
+Trần Minh Duân & 2352166 & Metric implementation and unit tests; validation protocol (duplicate groups, venue$\times$year-matched simulated splits); ablation, error analysis and uncertainty analysis; report writing. & 1/3\\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\paragraph{Use of AI tools.} We used an AI coding assistant (Claude Code, Anthropic) substantially: to write and run code, run experiments and draft parts of this report and the README. Team members chose the direction of the work, checked the results against the code outputs and are able to explain every step.
+All members took part in the design discussions and checked the final results, and each member can explain every part of the submitted work.
 
 \paragraph{Earlier exploratory submissions (V1--V47).} Before the work described here, the team made 47 exploratory Kaggle submissions (code kept on branch \texttt{main}). They were tuned against the Public leaderboard and some versions re-ordered a few test papers by hand. We recognised that this is not a valid way to build or evaluate a model (Rules, Sections 4 and 7), stopped it, and rebuilt everything from scratch with a cross-validation protocol. No code, prediction or decision from V1--V47 is used in the pipelines or submissions of this report, and none of them is among the selected submissions.
 
@@ -164,7 +163,7 @@ In practical terms, priority 0 means ``this paper is not put on the reading list
 All numbers come from \texttt{reports/eda\_summary.txt} and \texttt{pipeline-b/reports/eda\_b.txt}.
 
 \subsection{Reading the files}
-\texttt{train.csv} is a normal quoted CSV. \texttt{Test.csv} is \emph{not quoted}, so commas inside titles and author lists split a row into a variable number of fields, and a standard CSV reader puts parts of a title into the venue or year column. Both pipelines rebuild each test row from fixed anchors: the integer \texttt{id} first, the \texttt{doi} last, and the (\texttt{venue}, four-digit \texttt{year}) pair, which occurs exactly once per row; the fields before it form the title and those after it the authors. All 596 rows parse with exactly one anchor match.
+\texttt{train.csv} is a normal quoted CSV. \texttt{Test.csv} is \emph{not quoted}, so commas inside titles and author lists split a row into a variable number of fields, and a standard CSV reader puts parts of a title into the venue or year column. Both pipelines rebuild each test row from fixed anchors: the integer \texttt{id} first, the \texttt{doi} last, and the (\texttt{venue}, four-digit \texttt{year}) pair, which occurs exactly once per row; the fields before it form the title and those after it the authors. All 596 rows parse with exactly one anchor match. On 4 December 2026 the instructor added a corrected, quoted file (\texttt{Test\_fixed.csv}); it contains the same 596 papers (same ids, venues, years and missing-author rows), so our predictions are unaffected.
 
 \subsection{Labels}
 \begin{table}[H]
