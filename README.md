@@ -153,4 +153,4 @@ three independent simulation seeds) found no triple better by more than 0.0005, 
   which title, venue and year capture only partly.
 
 ## Access
-The repository is public; **tuvn@hcmut.edu.vn** (GitHub `tuvn39`) is also invited as a collaborator. The final commit is tagged `final-submission`. Team members, student IDs and contributions: see the report.
+The repository is public; **tuvn@hcmut.edu.vn** (GitHub `tuvn39`) is also invited as a collaborator. Team members, student IDs and contributions: see the report.
